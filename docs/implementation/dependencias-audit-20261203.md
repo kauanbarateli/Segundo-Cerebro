@@ -25,6 +25,14 @@ O lock foi limitado às entradas da tabela. O `npm install` também propunha iç
 
 Coletores e testes que exigem versões exatas passaram a 15.5.29 e `minimatch` 11.0.10 (com `resolved` e `integrity` do registry). Dos arquivos do Next fixados em `next-stop-relay.mjs`, só `start-server.js` e `hot-reloader-webpack.js` mudaram; substituir o literal `15.5.29` por `15.5.28` nos arquivos instalados reproduz os dois SHA256 anteriores. Os locks históricos B/P da comparação visual continuam em 15.5.27.
 
+A branch entra em `git.deploymentEnabled` do `vercel.json` como `false`, para o push não gerar Preview.
+
+## Validação local (macOS, Node 24.23.0, 03/12)
+
+- `npm ci` limpo e `npm audit` (completo e `--omit=dev`): zero vulnerabilidades.
+- Typecheck, lint, 4.151 testes de unidade (também em UTC e São Paulo), camadas, design system, SQL Editor, SQL local, segredos, build e `check:client-auth`: aprovados.
+- `test:scripts`: 2.459 aprovados, 130 falhas e 1 ignorado, com a mesma lista de nomes de falha obtida na `main` (`61a4f73d`) na mesma máquina. Por isso `npm run check` não passa de ponta a ponta neste Mac; os passos foram executados um a um.
+
 ## Pendências
 
 A equivalência de lint e PWA registrada nas candidatas de [glob](dependencias-glob-candidata-20261101.md) e [minimatch](dependencias-minimatch-candidata-20261101.md) foi medida com as versões anteriores e não foi repetida. Esta entrega se apoia nos testes versionados, no lint e no build. Auth, Admin, Storage, Recovery, E2E e comparação visual dependem do CI.
