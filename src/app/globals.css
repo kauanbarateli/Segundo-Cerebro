@@ -268,3 +268,176 @@ dd {
 @media (max-width: 767px) {
   .theme-selector .field__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* ===== Modo Mac (até o fim do arquivo) =======================================
+   Lado web do Contrato de apresentação v1 (ADR-0003 do repo do app;
+   docs/implementation/modo-mac-contrato-v1.md). Todo seletor parte de
+   html[data-shell="macos"]: sem as marcas, nada deste bloco se aplica.
+   Nenhuma cor nova: só tokens DS 2.1. */
+
+html[data-shell="macos"] {
+  /* INFERIDO (ADR-0003): o app informa a altura; 52px é o padrão do contrato. */
+  --shell-titlebar: var(--shell-titlebar-height, 52px);
+  /* RECOMENDADO: o trilho recolhido contém os botões de janela (INFERIDO ~80px) com folga. */
+  --layout-sidebar-collapsed: 96px;
+  /* RECOMENDADO: a faixa já dá o respiro; a barra superior (alvo de 44px + 12px) fica
+     centrada na mesma linha da marca no menu lateral. */
+  --layout-topbar: calc(var(--target) + var(--space-3));
+  /* Foco e âncoras nunca param atrás da faixa. */
+  scroll-padding-top: var(--shell-titlebar);
+}
+
+/* Faixa de título --------------------------------------------------------- */
+/* Fora do workspace: faixa fixa de ponta a ponta; o conteúdo começa abaixo. */
+html[data-shell="macos"] body:not(:has(.workspace-shell)) { padding-top: var(--shell-titlebar); }
+html[data-shell="macos"] body:not(:has(.workspace-shell))::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-sticky);
+  height: var(--shell-titlebar);
+  background-color: var(--canvas);
+}
+/* No workspace a faixa pertence só à coluna do conteúdo: o menu lateral sobe até o topo. */
+html[data-shell="macos"] .workspace-shell .shell-workspace::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  flex: none;
+  height: var(--shell-titlebar);
+  background-color: var(--canvas);
+}
+
+/* Elementos de altura total descontam a faixa para não criar rolagem. */
+html[data-shell="macos"] :is(.pwa-status-page, .onboarding, .conheca) { min-height: calc(100dvh - var(--shell-titlebar)); }
+html[data-shell="macos"] .auth-page { min-height: calc(100dvh - var(--shell-titlebar)); padding-top: var(--space-2); }
+html[data-shell="macos"] .auth-surface { min-height: calc(100dvh - var(--shell-titlebar) - var(--space-2) - max(var(--auth-inset), env(safe-area-inset-bottom))); }
+html[data-shell="macos"] .conheca { --conheca-fixo: calc(var(--conheca-cabecalho) + var(--space-10) + var(--shell-titlebar)); }
+html[data-shell="macos"] .conheca-cabecalho { top: var(--shell-titlebar); }
+
+/* Atalhos de teclado "Pular para o conteúdo" aparecem abaixo da faixa. */
+html[data-shell="macos"] .skip-link,
+html[data-shell="macos"] .onboarding .ob-skip-link { top: calc(var(--shell-titlebar) + var(--space-3)); }
+html[data-shell="macos"] .skip-link:not(:focus),
+html[data-shell="macos"] .onboarding .ob-skip-link:not(:focus) { transform: translateY(calc(-200% - var(--shell-titlebar))); }
+
+/* A dica lateral de Capturar acompanha a rolagem parando abaixo da faixa. */
+html[data-shell="macos"] .capture-tip { top: calc(var(--shell-titlebar) + var(--space-3)); }
+
+/* Menu lateral ------------------------------------------------------------ */
+@media (min-width: 601px) {
+  html[data-shell="macos"] .shell-sidebar {
+    z-index: calc(var(--z-sticky) + 1);
+    padding-top: max(var(--space-6), calc(var(--shell-titlebar) + var(--space-1)));
+  }
+}
+@media (max-width: 600px) {
+  /* Janela ampliada (zoom) cai no menu modal: a borda reserva a faixa e a rolagem não a invade. */
+  html[data-shell="macos"] .shell-sidebar { border-top: var(--shell-titlebar) solid transparent; }
+}
+
+/* Janelas até 900px de altura (mínimo do app: 600px): devolve à lista de módulos o
+   que a faixa ocupa. RECOMENDADO: o limite acompanha a janela padrão do desktop. */
+@media (min-width: 601px) and (max-height: 900px) {
+  html[data-shell="macos"] .shell-sidebar { padding-bottom: var(--space-2); }
+  html[data-shell="macos"] .shell-brand-row,
+  html[data-shell="macos"] .shell-sidebar-search { margin-bottom: var(--space-2); }
+  html[data-shell="macos"] .shell-nav-utility { padding-top: var(--space-2); }
+  html[data-shell="macos"] .shell-profile-trigger { min-height: var(--target); margin-top: var(--space-1); padding-top: var(--space-2); }
+}
+
+/* Dock interno: a lateral continua fora do fluxo; conta e "Mais áreas" descontam a faixa. */
+@media (min-width: 1051px) and (any-pointer: fine) {
+  html[data-shell="macos"][data-desktop-navigation="dock"] .shell-sidebar { padding: 0; }
+  html[data-shell="macos"][data-desktop-navigation="dock"] .shell-sidebar .shell-profile { top: calc(var(--shell-titlebar) + var(--layout-topbar) - var(--space-2)); }
+  html[data-shell="macos"] .desktop-dock__overflow { max-block-size: calc(100dvh - var(--dock-clearance) - var(--layout-topbar) - var(--shell-titlebar)); }
+}
+
+/* Diálogos, gavetas e folhas ficam inteiros abaixo da faixa. */
+html[data-shell="macos"] .ui-dialog { top: var(--shell-titlebar); max-height: calc(var(--ui-visual-height, 100dvh) - var(--shell-titlebar) - var(--space-8)); }
+html[data-shell="macos"] .ui-dialog--drawer { top: max(var(--space-3), var(--shell-titlebar)); max-height: none; }
+html[data-shell="macos"] .ui-dialog--sheet { top: auto; max-height: calc(var(--ui-visual-height, 100dvh) - var(--shell-titlebar) - var(--space-4)); }
+@media (max-width: 767px) {
+  html[data-shell="macos"] .ui-dialog--drawer { top: var(--shell-titlebar); height: calc(var(--ui-visual-height, 100dvh) - var(--shell-titlebar)); }
+}
+
+/* Vidro ------------------------------------------------------------------- */
+/* O fundo geral some; o material e o piso de opacidade são do app. */
+html[data-shell="macos"][data-shell-glass="on"],
+html[data-shell="macos"][data-shell-glass="on"] body,
+html[data-shell="macos"][data-shell-glass="on"] :is(.onboarding, .conheca) { background: transparent; }
+@media (min-width: 601px) {
+  html[data-shell="macos"][data-shell-glass="on"] .shell-sidebar { background: transparent; }
+}
+
+/* DS 2.1: sobre fundo arbitrário só a tinta principal é validada. Com Vidro, o
+   texto que fica direto no fundo usa --ink; superfícies sólidas recuperam a
+   hierarquia original logo abaixo. Esquecer uma superfície nesta lista só deixa
+   o texto mais forte, nunca menos legível. */
+html[data-shell="macos"][data-shell-glass="on"] {
+  --shell-solid-ink-muted: var(--ink-muted);
+  --shell-solid-ink-subtle: var(--ink-subtle);
+}
+html[data-shell="macos"][data-shell-glass="on"] body {
+  --ink-muted: var(--ink);
+  --ink-subtle: var(--ink);
+  /* Erro de campo é semântico: ganha superfície opaca própria. */
+  --ui-field-error-bg: var(--surface);
+  --ui-field-error-padding: var(--space-1);
+}
+:where(html[data-shell="macos"][data-shell-glass="on"]) :where(
+  dialog, [popover], .ui-card:not(.home-inbox-block), .ui-button--primary, .ui-button--secondary, .ui-button--danger, .ui-badge,
+  .tasks-workspace .ui-data-table__desktop, .ui-data-table__cards > li,
+  .shell-sidebar-search, .shell-capture, .shell-empty, .shell-preferences, .shell-bottom, .desktop-dock,
+  .auth-panel, .auth-theme, .home-project, .project-card, .knowledge-card,
+  .capture-layout, .capture-editor, .capture-save, .finance-card, .finance-quick-entry, .finance-month-analysis,
+  .habits-panel, .settings-panel, .calendar-time-scroll, .calendar-month, .calendar-list-event, .calendar-connections,
+  .calendar-integrations-notice, .calendar-empty, .tasks-tabs, .task-view-switch, .vault-notice,
+  .desktop-navigation__option, .conheca-preview-tabs, .ob-resume, .ob-account, .ob-choice, .ob-step-menu > nav
+) {
+  --ink-muted: var(--shell-solid-ink-muted);
+  --ink-subtle: var(--shell-solid-ink-subtle);
+  --ui-field-error-bg: initial;
+  --ui-field-error-padding: initial;
+}
+/* Avisos sem superfície própria ganham uma; qualquer fundo do componente prevalece. */
+:where(html[data-shell="macos"][data-shell-glass="on"]) :where([role="alert"]) { background-color: var(--surface); }
+html[data-shell="macos"][data-shell-glass="on"] .onboarding :is(.ob-status:not(.is-silent), .ob-error:not(:empty)) {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+}
+
+/* Formulários e áreas de trabalho continuam sólidos sobre o Vidro. */
+@media (min-width: 601px) {
+  html[data-shell="macos"][data-shell-glass="on"] .shell-sidebar-search { background: var(--surface); }
+}
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  html[data-shell="macos"][data-shell-glass="on"] .shell-sidebar-search:hover { background: var(--surface-hover); }
+}
+/* A linha do tempo prende cabeçalhos e horas sobre --canvas: o bloco inteiro fica sólido. */
+html[data-shell="macos"][data-shell-glass="on"] .calendar-time-scroll { border-radius: var(--radius-calendar); background: var(--canvas); }
+/* A dock é menu: sobre o Vidro usa o fallback opaco do DS. */
+html[data-shell="macos"][data-shell-glass="on"] .desktop-dock {
+  background: var(--glass-fallback);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A faixa é transparente em repouso e fica sólida quando há conteúdo passando por
+   baixo. Sem suporte a linha do tempo de rolagem ela permanece sólida. Não há
+   movimento: é um estado ligado à posição, mantido com movimento reduzido. */
+@supports (animation-timeline: scroll()) {
+  html[data-shell="macos"][data-shell-glass="on"] body:not(:has(.workspace-shell))::before,
+  html[data-shell="macos"][data-shell-glass="on"] .workspace-shell .shell-workspace::before {
+    background-color: transparent;
+    animation: shell-titlebar-edge linear both !important;
+    animation-timeline: scroll(root block) !important;
+    animation-range: 0 var(--space-2) !important;
+  }
+}
+@keyframes shell-titlebar-edge {
+  from { background-color: transparent; }
+  to { background-color: var(--canvas); }
+}

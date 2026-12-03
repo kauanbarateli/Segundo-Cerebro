@@ -16,6 +16,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { PromoteCapture } from "@/components/layout/promote-capture";
 import { fileReadUrl } from "@/components/layout/file-upload";
+import { titlebarInset } from "@/lib/theme";
 import { clearDrafts, findDraft, readDrafts, writeDrafts, type DraftMap, type DraftStorage } from "./drafts";
 import { ACCEPT_IMAGES, imagesFrom } from "./images";
 import { ImagePreview } from "./image-preview";
@@ -84,14 +85,14 @@ function CaptureEditor({ data }: { data: DemoQueries["captures"] }) {
         if (!panel || panel.hidden) return;
         titleRef.current?.focus({ preventScroll: true });
         // The static header can already be above the viewport after list scroll.
-        const topbar = Math.max(0, document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 0);
+        const topbar = Math.max(titlebarInset(), document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 0);
         window.scrollTo({ left: 0, top: Math.max(0, window.scrollY + panel.getBoundingClientRect().top - topbar - 16), behavior: "instant" });
       } else {
         const list = listPanel.current, position = listPosition.current;
         if (!list) return;
         list.scrollTop = position.scrollTop;
         window.scrollTo({ left: position.pageX, top: position.pageY, behavior: "instant" });
-        const topbar = Math.max(0, document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 0);
+        const topbar = Math.max(titlebarInset(), document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 0);
         const bottom = document.querySelector(".shell-bottom")?.getBoundingClientRect().top ?? window.innerHeight;
         const visible = (element: HTMLElement) => { const bounds = element.getBoundingClientRect(); return bounds.top >= topbar && bounds.bottom <= bottom; };
         const retained = returnToList.current;

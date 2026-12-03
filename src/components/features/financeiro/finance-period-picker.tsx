@@ -3,6 +3,7 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/ui/icons";
+import { titlebarInset } from "@/lib/theme";
 import { financeMonthLabel } from "./finance-model";
 import { adjacentFinanceMonth } from "./finance-period";
 import "./finance-period-picker.css";
@@ -50,9 +51,9 @@ export function FinancePeriodPicker({ month, today, navigationKey, onChange }: F
     function position() {
       if (!trigger.current) return;
       const viewport = window.visualViewport;
-      const inset = 12, leftEdge = (viewport?.offsetLeft ?? 0) + inset, topEdge = (viewport?.offsetTop ?? 0) + inset;
+      const inset = 12, leftEdge = (viewport?.offsetLeft ?? 0) + inset, topEdge = (viewport?.offsetTop ?? 0) + Math.max(inset, titlebarInset());
       const rightEdge = leftEdge + (viewport?.width ?? window.innerWidth) - inset * 2;
-      const bottomEdge = topEdge + (viewport?.height ?? window.innerHeight) - inset * 2;
+      const bottomEdge = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight) - inset;
       // Bounding rects include CSS zoom; fixed CSS coordinates use layout units.
       const scale = element!.getBoundingClientRect().width / element!.offsetWidth || 1;
       element!.style.maxHeight = `${Math.max(0, bottomEdge - topEdge) / scale}px`;

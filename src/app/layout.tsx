@@ -6,7 +6,7 @@ import pwaAssets from "../../design-system/pwa-assets.json";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ToastProvider } from "@/components/ui/toast";
 import { InstallProvider } from "@/components/pwa/install-provider";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { SHELL_CONTRACT_META, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { accountPresentation } from "@/adapters/db/account-presentation";
 import "./globals.css";
 
@@ -36,7 +36,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="pt-BR" className={GeistSans.variable} data-account-theme={account?.preferences.theme} suppressHydrationWarning>
       {/* Browsers hide the nonce attribute while preserving script.nonce; suppress only that expected difference. */}
-      <head><script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} /></head>
+      <head>
+        <meta {...SHELL_CONTRACT_META} />
+        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body><ThemeProvider><ToastProvider><InstallProvider>{children}</InstallProvider></ToastProvider></ThemeProvider></body>
     </html>
   );
