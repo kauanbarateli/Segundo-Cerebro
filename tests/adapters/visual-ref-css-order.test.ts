@@ -389,18 +389,18 @@ describe("only a proven B to P summary copy reflow remains a raw review differen
 });
 
 describe("security-patched toolchain preserves historical reference dependency versions", () => {
-  it("qualifies B/P Next lock 15.5.27 and current C lock 15.5.28 against installed 15.5.28", () => {
-    expect(VISUAL_CURRENT_NEXT_VERSION).toBe("15.5.28");
-    for (const tree of ["B", "P"] as const) expect(qualifyVisualDependencyVersion(tree, "next", "15.5.27", "15.5.28")).toBe("15.5.28");
-    expect(qualifyVisualDependencyVersion("C", "next", "15.5.28", "15.5.28")).toBe("15.5.28");
+  it("qualifies B/P Next lock 15.5.27 and current C lock 15.5.29 against installed 15.5.29", () => {
+    expect(VISUAL_CURRENT_NEXT_VERSION).toBe("15.5.29");
+    for (const tree of ["B", "P"] as const) expect(qualifyVisualDependencyVersion(tree, "next", "15.5.27", "15.5.29")).toBe("15.5.29");
+    expect(qualifyVisualDependencyVersion("C", "next", "15.5.29", "15.5.29")).toBe("15.5.29");
   });
   it("rejects a changed historical lock, stale current lock, stale install and future versions", () => {
-    for (const tree of ["B", "P"] as const) expect(() => qualifyVisualDependencyVersion(tree, "next", "15.5.28", "15.5.28")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
-    expect(() => qualifyVisualDependencyVersion("C", "next", "15.5.27", "15.5.28")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
+    for (const tree of ["B", "P"] as const) expect(() => qualifyVisualDependencyVersion(tree, "next", "15.5.29", "15.5.29")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
+    expect(() => qualifyVisualDependencyVersion("C", "next", "15.5.27", "15.5.29")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
     for (const tree of ["B", "P", "C"] as const) {
-      const reference = tree === "C" ? "15.5.28" : "15.5.27";
-      for (const installed of ["15.5.27", "15.5.29", undefined, "15.5.28\n"]) expect(() => qualifyVisualDependencyVersion(tree, "next", reference, installed)).toThrow("VISUAL_LOCAL_DEPENDENCY_DRIFT:next");
-      expect(() => qualifyVisualDependencyVersion(tree, "next", "15.5.29", "15.5.28")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
+      const reference = tree === "C" ? "15.5.29" : "15.5.27";
+      for (const installed of ["15.5.27", "15.5.28", undefined, "15.5.29\n"]) expect(() => qualifyVisualDependencyVersion(tree, "next", reference, installed)).toThrow("VISUAL_LOCAL_DEPENDENCY_DRIFT:next");
+      expect(() => qualifyVisualDependencyVersion(tree, "next", "15.5.30", "15.5.29")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
     }
   });
   it("keeps other dependencies exact and refuses editor SDKs outside C or an unknown dependency/tree", () => {
@@ -412,7 +412,7 @@ describe("security-patched toolchain preserves historical reference dependency v
     }
     for (const tree of ["B", "P"] as const) expect(() => qualifyVisualDependencyVersion(tree, "@tiptap/core", "3.31.4", "3.31.4")).toThrow("VISUAL_UNDECLARED_DEPENDENCY:@tiptap/core");
     expect(qualifyVisualDependencyVersion("C", "@tiptap/core", "3.31.4", "3.31.4")).toBe("3.31.4");
-    expect(() => qualifyVisualDependencyVersion("foreign" as never, "next", "15.5.28", "15.5.28")).toThrow("VISUAL_TREE_REFUSED");
+    expect(() => qualifyVisualDependencyVersion("foreign" as never, "next", "15.5.29", "15.5.29")).toThrow("VISUAL_TREE_REFUSED");
   });
   it("requires the exact existing Link version only for C and refuses lock/install drift", () => {
     const name = "@tiptap/extension-link";
@@ -425,8 +425,8 @@ describe("security-patched toolchain preserves historical reference dependency v
   });
   it("does not coerce hostile version values", () => {
     let reads = 0; const hostile = { toString() { reads++; throw new Error("PRIVATE_CANARY"); } };
-    expect(() => qualifyVisualDependencyVersion("C", "next", hostile, "15.5.28")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
-    expect(() => qualifyVisualDependencyVersion("C", "next", "15.5.28", hostile)).toThrow("VISUAL_LOCAL_DEPENDENCY_DRIFT:next");
+    expect(() => qualifyVisualDependencyVersion("C", "next", hostile, "15.5.29")).toThrow("VISUAL_REF_DEPENDENCY_DRIFT:next");
+    expect(() => qualifyVisualDependencyVersion("C", "next", "15.5.29", hostile)).toThrow("VISUAL_LOCAL_DEPENDENCY_DRIFT:next");
     expect(reads).toBe(0);
   });
 });

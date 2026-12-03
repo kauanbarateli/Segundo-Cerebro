@@ -37,7 +37,7 @@ const lockedVersions: Record<string, string> = {
 // Only the current tree's neutral editor loads these existing, reviewed SDKs.
 // Historical B/P dependency and dynamic-import restrictions remain unchanged.
 export const VISUAL_EDITOR_VERSIONS = Object.freeze({ "@tiptap/core": "3.31.4", "@tiptap/react": "3.31.4", "@tiptap/starter-kit": "3.31.4", "@tiptap/pm": "3.31.4", "@tiptap/extension-link": "3.31.4" });
-export const VISUAL_CURRENT_NEXT_VERSION = "15.5.28";
+export const VISUAL_CURRENT_NEXT_VERSION = "15.5.29";
 function visualReferenceVersions(tree: VisualTree): Record<string, string> {
   if (!["B", "P", "C"].includes(tree)) throw new Error("VISUAL_TREE_REFUSED");
   return tree === "C" ? { ...lockedVersions, next: VISUAL_CURRENT_NEXT_VERSION, ...VISUAL_EDITOR_VERSIONS } : lockedVersions;

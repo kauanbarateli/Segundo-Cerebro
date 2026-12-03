@@ -32,9 +32,9 @@ test('adaptador de lint usa o motor oficial corrigido e mantém exports CJS e ES
   const lock = JSON.parse(await readFile(new URL('package-lock.json', root), 'utf8'));
   const pin = lock.packages['node_modules/minimatch-actual'];
   assert.equal(pin.name, 'minimatch');
-  assert.equal(pin.version, '11.0.3');
-  assert.equal(pin.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz');
-  assert.equal(pin.integrity, 'sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==');
+  assert.equal(pin.version, '11.0.10');
+  assert.equal(pin.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz');
+  assert.equal(pin.integrity, 'sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==');
   const globRequire = createRequire(require.resolve('glob'));
   assert.equal(typeof globRequire('minimatch'), 'object');
   assert.equal(typeof globRequire('minimatch').minimatch, 'function');
