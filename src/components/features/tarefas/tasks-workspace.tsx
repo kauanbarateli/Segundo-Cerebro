@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type DragEvent } from "react";
 import type { CamposTarefa, EdicaoTarefa, PrioridadeTarefa, StatusTarefa, Tarefa } from "@/core/tarefas";
 import { paraCampoLocal } from "@/core/tempo";
 import { useDemoApplication, useDemoQuery } from "@/lib/demo/demo-provider";
+import { titlebarInset } from "@/lib/theme";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataTable, type DataTableColumn, type DataTableState } from "@/components/ui/data-table";
@@ -100,7 +101,7 @@ export function TasksWorkspace() {
       if (bounds.left < viewport.left + 12) board.current.scrollLeft -= viewport.left + 12 - bounds.left;
       else if (bounds.right > viewport.right - 12) board.current.scrollLeft += bounds.right - viewport.right + 12;
     }
-    const top = Math.max(16, document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 16);
+    const top = Math.max(16, titlebarInset(), document.querySelector(".shell-topbar")?.getBoundingClientRect().bottom ?? 16);
     const bottomNav = document.querySelector(".shell-bottom")?.getBoundingClientRect();
     const bottom = bottomNav?.height ? Math.min(window.innerHeight - 16, bottomNav.top - 16) : window.innerHeight - 16;
     if (bounds.top < top || bounds.bottom > bottom) window.scrollBy({ top: (bounds.top + bounds.bottom - top - bottom) / 2, behavior: "instant" });

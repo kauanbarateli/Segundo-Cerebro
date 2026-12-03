@@ -54,3 +54,20 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
   if (themeColor && canvas) themeColor.setAttribute("content", canvas);
   return resolved;
 }
+
+/**
+ * Contrato de apresentação v1 (Modo Mac): ADR-0003 do repositório do app para Mac;
+ * lado web descrito em docs/implementation/modo-mac-contrato-v1.md.
+ * O app escreve as marcas em <html>; o site só anuncia a versão que entende.
+ */
+export const SHELL_CONTRACT_META = { name: "sc-shell-contract", content: "1" } as const;
+
+/**
+ * Altura, em px, coberta pela faixa de título do app; 0 no navegador comum.
+ * Para cálculos de rolagem e posicionamento que `scroll-padding` não alcança.
+ */
+export function titlebarInset(): number {
+  const root = document.documentElement;
+  if (root.getAttribute("data-shell") !== "macos") return 0;
+  return Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+}
