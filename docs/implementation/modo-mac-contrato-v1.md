@@ -92,6 +92,8 @@ Prevaleceu a opção acessível ou exigida pelo contrato; só no Modo Mac.
 - O estouro "Mais áreas" da dock não aparece na demonstração e não foi exercitado.
 - `/onboarding` em modo demo responde 500 e mostra o limite global (comportamento anterior). As nove telas foram verificadas pela fixture sintética existente, nas duas primeiras etapas.
 
+A branch entra em `git.deploymentEnabled` do `vercel.json` como `false`, para o push não gerar Preview. Merge e deploy ficam fora deste trabalho.
+
 ## Validação local (macOS, Node 24, modo demo, sem `.env`)
 
 Comparação sempre com `d2c94ea4` intocado, na mesma máquina. Não é CI nem aceite no app.
